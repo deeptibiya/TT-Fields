@@ -36,3 +36,26 @@ They do not represent experimental findings or published TTFields research resul
 - Python 3
 - Visual Studio Code
 - Git and GitHub
+qc_pass = [True, True, True, False]
+
+# Quality Control Summary
+
+pass_count = 0
+fail_count = 0
+
+for qc_status in qc_pass:
+    if qc_status:
+        pass_count = pass_count + 1
+    else:
+        fail_count = fail_count + 1
+
+total_samples = len(qc_pass)
+
+pass_rate = (pass_count / total_samples) * 100
+
+print("\nQUALITY CONTROL SUMMARY")
+print("-----------------------")
+print("Total samples:", total_samples)
+print("Samples passed:", pass_count)
+print("Samples requiring review:", fail_count)
+print("QC pass rate:", pass_rate, "%")
